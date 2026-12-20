@@ -2,7 +2,7 @@
 
 **ZingFader** is a clean, zero-backend, **pure-audio** web app for running instant sound effects and background audio queues at any live event — family gatherings, board game nights, school events, general assemblies, trivia nights, org programs, and holiday parties. Everything runs directly inside your browser with **no database**, **no backend API**, **no video bloat**, and **no environment variables** required. You customize every pad, track, shortcut, and timestamp cue by editing one plain-text file (`src/data/sounds.json`), and deploy directly on **GitHub + Vercel**.
 
-- **Live App:** [https://zingfader.vercel.app](https://zingfader.vercel.app)
+- **Live App:** [https://event-soundboard-ten.vercel.app](https://event-soundboard-ten.vercel.app)
 - **Source Code:** [https://github.com/lebbeusryansantos/zingfader](https://github.com/lebbeusryansantos/zingfader)
 
 ---
