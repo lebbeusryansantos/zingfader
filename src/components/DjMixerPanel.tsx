@@ -172,8 +172,10 @@ function VerticalDjFader({
         onDoubleClick={onSnapDefault}
         onKeyDown={handleKeyDown}
         className={[
-          "relative flex w-8 cursor-ns-resize touch-none select-none items-center justify-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500",
-          compact ? "h-[68px] xl:h-[76px]" : "h-[78px] sm:h-[88px]",
+          "relative flex w-8 cursor-ns-resize touch-none select-none items-center justify-center rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 [--cap-h:14px] [@media(min-height:900px)]:w-9 [@media(min-height:900px)]:[--cap-h:16px]",
+          compact
+            ? "h-[68px] xl:h-[76px] [@media(min-height:900px)]:h-[148px] [@media(min-height:1100px)]:h-[180px]"
+            : "h-[78px] sm:h-[88px]",
         ].join(" ")}
       >
         {/* Subtle dB scale tick marks along both sides */}
@@ -219,9 +221,11 @@ function VerticalDjFader({
         {/* Tactile Rectangular Notched DJ Fader Cap */}
         <div
           aria-hidden="true"
-          style={{ bottom: `calc(${pct}% * 0.84 + 1px)` }}
+          style={{
+            bottom: `calc((100% - var(--cap-h, 14px)) * ${clamp(value, 0, 1)})`,
+          }}
           className={[
-            "pointer-events-none absolute left-1/2 flex h-3.5 w-7 -translate-x-1/2 items-center justify-center rounded-[3px] border transition-colors",
+            "pointer-events-none absolute left-1/2 flex h-3.5 w-7 [@media(min-height:900px)]:h-4 [@media(min-height:900px)]:w-8 -translate-x-1/2 items-center justify-center rounded-[3px] border transition-colors",
             muted
               ? "border-zinc-400/60 dark:border-white/15 bg-gradient-to-b from-zinc-300 to-zinc-400 dark:from-zinc-700 dark:to-zinc-800 opacity-75"
               : "border-zinc-400/80 dark:border-white/25 bg-gradient-to-b from-white via-zinc-100 to-zinc-300 dark:from-zinc-600 dark:via-zinc-700 dark:to-zinc-900 shadow-[0_2px_6px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.45)]",
@@ -230,7 +234,7 @@ function VerticalDjFader({
           {/* Crisp Horizontal Center Notch Line */}
           <span
             className={[
-              "h-[1.5px] w-4 rounded-full",
+              "h-[1.5px] w-4 [@media(min-height:900px)]:w-5 rounded-full",
               muted ? "bg-zinc-500" : notchAccent,
             ].join(" ")}
           />
@@ -242,7 +246,9 @@ function VerticalDjFader({
         aria-hidden="true"
         className={[
           "flex flex-col justify-between py-1",
-          compact ? "h-[68px] xl:h-[76px]" : "h-[78px] sm:h-[88px]",
+          compact
+            ? "h-[68px] xl:h-[76px] [@media(min-height:900px)]:h-[148px] [@media(min-height:1100px)]:h-[180px]"
+            : "h-[78px] sm:h-[88px]",
         ].join(" ")}
       >
         {VU_SEGMENTS.map((segIdx) => {
@@ -262,7 +268,7 @@ function VerticalDjFader({
                   : undefined
               }
               className={[
-                "h-[4.5px] w-1.5 rounded-[1px] transition-opacity duration-150",
+                "h-[4.5px] w-1.5 [@media(min-height:900px)]:h-[10px] [@media(min-height:900px)]:w-2 [@media(min-height:1100px)]:h-[12px] rounded-[1.5px] transition-opacity duration-150",
                 isLit
                   ? `${colorClass} animate-pulse`
                   : "bg-zinc-300/80 dark:bg-white/[0.08]",
@@ -464,10 +470,10 @@ export function DjMixerPanel({
   return (
     <div
       aria-label="Live DJ Mixer"
-      className="shrink-0 border-t border-zinc-200/80 dark:border-white/[0.08] bg-zinc-50/90 dark:bg-[#0b0d14]/95 p-2.5"
+      className="mt-auto shrink-0 border-t border-zinc-200/80 dark:border-white/[0.08] bg-zinc-50/90 dark:bg-[#0b0d14]/95 p-2.5 [@media(min-height:900px)]:p-4"
     >
       {/* Mixer Header Row */}
-      <div className="mb-2 flex items-center justify-between gap-2">
+      <div className="mb-2 flex items-center justify-between gap-2 [@media(min-height:900px)]:mb-3">
         <div className="flex items-center gap-1.5">
           <span
             aria-hidden="true"
@@ -503,16 +509,16 @@ export function DjMixerPanel({
       </div>
 
       {/* 3 Side-by-Side Vertical Channel Strips: SFX | MUSIC | MASTER */}
-      <div className="grid grid-cols-3 gap-1.5">
+      <div className="grid grid-cols-3 gap-1.5 [@media(min-height:900px)]:gap-2">
         {channels.map((ch) => {
           const pct = Math.round(clamp(ch.value, 0, 1) * 100);
           return (
             <div
               key={ch.key}
-              className="flex flex-col items-center rounded-xl border border-zinc-200/85 dark:border-white/[0.07] bg-white/80 dark:bg-[#080a0f] px-1.5 py-1.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
+              className="flex flex-col items-center rounded-xl border border-zinc-200/85 dark:border-white/[0.07] bg-white/80 dark:bg-[#080a0f] px-1.5 py-1.5 [@media(min-height:900px)]:px-2 [@media(min-height:900px)]:py-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.65)] dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
             >
               {/* Channel Label & Readout */}
-              <div className="mb-1 flex w-full flex-col items-center leading-none">
+              <div className="mb-1 flex w-full flex-col items-center leading-none [@media(min-height:900px)]:mb-2">
                 <span className="font-mono text-[9.5px] font-bold tracking-wider text-zinc-700 dark:text-zinc-200">
                   {ch.label}
                 </span>
@@ -553,7 +559,7 @@ export function DjMixerPanel({
                 aria-label={`${ch.muted ? "Unmute" : "Mute"} ${ch.label}`}
                 title={`${ch.muted ? "Unmute" : "Mute"} ${ch.label}`}
                 className={[
-                  "mt-1.5 inline-flex h-5.5 w-full items-center justify-center rounded-md border font-mono text-[9.5px] font-bold transition-all active:scale-95",
+                  "mt-1.5 [@media(min-height:900px)]:mt-2.5 inline-flex h-5.5 [@media(min-height:900px)]:h-8 w-full items-center justify-center rounded-md border font-mono text-[9.5px] [@media(min-height:900px)]:text-[11px] font-bold transition-all active:scale-95",
                   ch.muted
                     ? "border-red-500/65 bg-red-500/20 text-red-700 dark:text-red-300 shadow-[0_0_8px_rgba(239,68,68,0.28)]"
                     : "border-zinc-200/90 dark:border-white/[0.08] bg-zinc-100/85 dark:bg-white/[0.05] text-zinc-500 dark:text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200",
@@ -567,8 +573,8 @@ export function DjMixerPanel({
       </div>
 
       {/* Horizontal DJ Crossfader: SFX ◄───[═]───► MUSIC */}
-      <div className="mt-2 rounded-xl border border-zinc-200/85 dark:border-white/[0.07] bg-white/80 dark:bg-[#080a0f] px-2.5 py-1.5">
-        <div className="mb-1 flex items-center justify-between font-mono text-[9px] font-bold uppercase tracking-wider">
+      <div className="mt-2 [@media(min-height:900px)]:mt-3 rounded-xl border border-zinc-200/85 dark:border-white/[0.07] bg-white/80 dark:bg-[#080a0f] px-2.5 py-1.5 [@media(min-height:900px)]:px-3 [@media(min-height:900px)]:py-3">
+        <div className="mb-1 [@media(min-height:900px)]:mb-2 flex items-center justify-between font-mono text-[9px] [@media(min-height:900px)]:text-[10px] font-bold uppercase tracking-wider">
           <span
             className={
               crossfade < -0.05
@@ -615,7 +621,7 @@ export function DjMixerPanel({
           onPointerCancel={handleXfadePointerUp}
           onDoubleClick={() => onCrossfadeChange(0)}
           onKeyDown={handleXfadeKeyDown}
-          className="relative flex h-6 w-full cursor-ew-resize touch-none select-none items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
+          className="relative flex h-6 [@media(min-height:900px)]:h-8 w-full cursor-ew-resize touch-none select-none items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
         >
           {/* Center detent tick mark */}
           <span
@@ -653,9 +659,9 @@ export function DjMixerPanel({
           <div
             aria-hidden="true"
             style={{ left: `calc(${xfadePct}% * 0.9 + 5%)` }}
-            className="pointer-events-none absolute top-1/2 flex h-5.5 w-3.5 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[3px] border border-zinc-400/80 dark:border-white/25 bg-gradient-to-b from-white via-zinc-100 to-zinc-300 dark:from-zinc-600 dark:via-zinc-700 dark:to-zinc-900 shadow-[0_2px_6px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.45)]"
+            className="pointer-events-none absolute top-1/2 flex h-5.5 w-3.5 [@media(min-height:900px)]:h-7 [@media(min-height:900px)]:w-4 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[3px] border border-zinc-400/80 dark:border-white/25 bg-gradient-to-b from-white via-zinc-100 to-zinc-300 dark:from-zinc-600 dark:via-zinc-700 dark:to-zinc-900 shadow-[0_2px_6px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.45)]"
           >
-            <span className="h-3.5 w-[1.5px] rounded-full bg-zinc-700 dark:bg-white" />
+            <span className="h-3.5 [@media(min-height:900px)]:h-4.5 w-[1.5px] rounded-full bg-zinc-700 dark:bg-white" />
           </div>
         </div>
       </div>

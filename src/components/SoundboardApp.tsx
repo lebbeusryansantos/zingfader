@@ -480,8 +480,8 @@ export function SoundboardApp({ config }: SoundboardAppProps) {
           )}
         </section>
 
-        {/* Right Pane: Safely Scrollable Audio Queue + Docked Portrait DJ Mixer (720px+) */}
-        <aside className="hidden min-[720px]:flex min-[720px]:h-full min-[720px]:min-h-0 min-[720px]:flex-col">
+        {/* Right Pane: Full-Height Audio Queue + Docked Long-Throw Portrait DJ Mixer (720px+) */}
+        <aside className="hidden min-[720px]:flex min-[720px]:h-full min-[720px]:min-h-0 min-[720px]:flex-col min-[720px]:pb-1">
           <IntermissionPlayer
             {...intermissionProps}
             pinnedLayout

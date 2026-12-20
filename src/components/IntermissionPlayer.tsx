@@ -156,7 +156,7 @@ export function IntermissionPlayer({
       className={[
         "pad-cap console-scroll relative flex flex-col rounded-3xl border border-zinc-200/90 dark:border-white/[0.08] bg-white/95 dark:bg-[#10131b]/95",
         pinnedLayout
-          ? "max-h-full min-h-0 overflow-y-auto overscroll-y-contain"
+          ? "h-full min-h-0 overflow-y-auto overscroll-y-contain"
           : "overflow-hidden",
       ].join(" ")}
     >
@@ -393,8 +393,13 @@ export function IntermissionPlayer({
         )}
       </div>
 
-      {/* Controls & Queue Body (natural non-crushing layout so no button or timecode ever clips) */}
-      <div className="flex shrink-0 flex-col gap-2.5 p-2.5 sm:p-3">
+      {/* Controls & Queue Body (expands cleanly on tall iPad portrait; never crushes controls on laptops) */}
+      <div
+        className={[
+          "flex flex-col gap-2.5 p-2.5 sm:p-3",
+          pinnedLayout ? "flex-1" : "shrink-0",
+        ].join(" ")}
+      >
         {/* Interactive DJ Scrub Fader + LED Timecode Readouts */}
         <div className="shrink-0">
           <div className="relative flex items-center">
@@ -610,8 +615,13 @@ export function IntermissionPlayer({
           </button>
         </div>
 
-        {/* Scrollable Queue / Up Next Track List (guaranteed min-h so both built-in tracks stay visible) */}
-        <div className="flex shrink-0 flex-col border-t border-zinc-200/75 dark:border-white/[0.07] pt-2">
+        {/* Scrollable Queue / Up Next Track List (expands on tall iPad screens; guaranteed min-h on laptops) */}
+        <div
+          className={[
+            "flex flex-col border-t border-zinc-200/75 dark:border-white/[0.07] pt-2",
+            pinnedLayout ? "min-h-[96px] flex-1" : "shrink-0",
+          ].join(" ")}
+        >
           <div className="mb-1.5 flex shrink-0 items-center justify-between text-[10.5px] font-medium text-zinc-500 dark:text-zinc-400">
             <span>Up Next ({tracks.length})</span>
             <span className="hidden text-[10px] lg:inline">
@@ -619,7 +629,12 @@ export function IntermissionPlayer({
             </span>
           </div>
 
-          <div className="console-scroll min-h-[84px] max-h-36 space-y-1 overflow-y-auto overscroll-contain pr-0.5">
+          <div
+            className={[
+              "console-scroll space-y-1 overflow-y-auto overscroll-contain pr-0.5",
+              pinnedLayout ? "min-h-[96px] flex-1" : "min-h-[84px] max-h-36",
+            ].join(" ")}
+          >
             {tracks.map((track, idx) => {
               const isSelected = idx === currentTrackIndex;
               return (
