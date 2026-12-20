@@ -21,7 +21,7 @@ import type {
   ToastMessage,
 } from "@/types/audio";
 
-const SAFE_MODE_STORAGE_KEY = "cuedock:safeMode";
+const SAFE_MODE_STORAGE_KEY = "zingfader:safeMode";
 
 const VIDEO_EXT_REGEX = /\.(mp4|mov|mkv|webm|avi|m4v|wmv|flv)$/i;
 const AUDIO_EXT_REGEX = /\.(mp3|wav|m4a|ogg|aac|flac)$/i;

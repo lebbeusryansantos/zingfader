@@ -7,8 +7,8 @@ import "./globals.css";
 const config = soundsConfig as EventConfig;
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://cuedock.vercel.app"),
-  title: config.eventTitle || "CueDock",
+  metadataBase: new URL("https://zingfader.vercel.app"),
+  title: config.eventTitle || "ZingFader",
   description:
     config.eventSubtitle ||
     "Live Event Soundboard & Audio Deck — zero-backend soundboard and audio queue player for any live event.",
@@ -27,7 +27,7 @@ export const viewport: Viewport = {
 const THEME_INIT_SCRIPT = `
 (function () {
   try {
-    var saved = localStorage.getItem("cuedock:theme") || localStorage.getItem("soundboard:theme");
+    var saved = localStorage.getItem("zingfader:theme") || localStorage.getItem("soundboard:theme");
     if (saved === "light") {
       document.documentElement.classList.remove("dark");
     } else {

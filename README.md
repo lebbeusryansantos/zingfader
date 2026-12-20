@@ -1,9 +1,9 @@
-# CueDock — Live Event Soundboard & Audio Deck
+# ZingFader — Live Event Soundboard & Audio Deck
 
-**CueDock** is a clean, zero-backend, **pure-audio** web app for running instant sound effects and background audio queues at any live event — family gatherings, board game nights, school events, general assemblies, trivia nights, org programs, and holiday parties. Everything runs directly inside your browser with **no database**, **no backend API**, **no video bloat**, and **no environment variables** required. You customize every pad, track, shortcut, and timestamp cue by editing one plain-text file (`src/data/sounds.json`), and deploy directly on **GitHub + Vercel**.
+**ZingFader** is a clean, zero-backend, **pure-audio** web app for running instant sound effects and background audio queues at any live event — family gatherings, board game nights, school events, general assemblies, trivia nights, org programs, and holiday parties. Everything runs directly inside your browser with **no database**, **no backend API**, **no video bloat**, and **no environment variables** required. You customize every pad, track, shortcut, and timestamp cue by editing one plain-text file (`src/data/sounds.json`), and deploy directly on **GitHub + Vercel**.
 
-- **Live App:** [https://cuedock.vercel.app](https://cuedock.vercel.app)
-- **Source Code:** [https://github.com/lebbeusryansantos/cuedock](https://github.com/lebbeusryansantos/cuedock)
+- **Live App:** [https://zingfader.vercel.app](https://zingfader.vercel.app)
+- **Source Code:** [https://github.com/lebbeusryansantos/zingfader](https://github.com/lebbeusryansantos/zingfader)
 
 ---
 
@@ -28,12 +28,12 @@ Pinned at the top of the screen with a frosted-glass background:
 
 | On-Screen Element | What It Does |
 | :--- | :--- |
-| **Brand badge, Title, Subtitle & Console Status LED** (`CueDock` / `ON AIR` · `DUCKED` · `STANDBY`) | Title and subtitle are driven by `src/data/sounds.json`; the live hardware LED pill glows emerald (`ON AIR`) when audio plays, cyan (`DUCKED`) while auto-ducking, or muted (`STANDBY`) when idle. |
+| **Brand badge, Title, Subtitle & Console Status LED** (`ZingFader` / `ON AIR` · `DUCKED` · `STANDBY`) | Title and subtitle are driven by `src/data/sounds.json`; the live hardware LED pill glows emerald (`ON AIR`) when audio plays, cyan (`DUCKED`) while auto-ducking, or muted (`STANDBY`) when idle. |
 | **`Overlay + Auto-Duck` \| `Strict Cut`** *(desktop `lg+` screens)* | Switches how SFX pads interact with the Audio Queue. In **`Overlay + Auto-Duck`** (default), background audio smoothly dips to 25% while an SFX plays, then ramps back to 100%. In **`Strict Cut`**, triggering any pad immediately pauses the background audio. |
 | **`About` button** (`Info` icon) | Opens the dedicated [`/about`](/about) showcase & case-study page. |
 | **`Mixer` button** (`SlidersHorizontal` icon) | Opens the floating **Audio Mixer & Channels** popover (Channel Behavior, `Master` / `SFX` / `Player` volume sliders synced live with the docked DJ Mixer, `Reset Mixer`, **`Safe Mode (Hide Risky)`** switch default OFF, `Placeholder Synth` switch default ON, and desktop Keyboard Shortcuts hint). |
 | **`Keep Awake` / `Awake` button** (`EyeOff` / `Eye` icon) | Uses the Screen Wake Lock API over HTTPS to stop your phone or laptop from sleeping mid-event. |
-| **Theme Toggle** (`Sun` / `Moon` icon) | Switches between **Dark Mode** (default) and **Light Mode**, saved in `localStorage` (`cuedock:theme`). |
+| **Theme Toggle** (`Sun` / `Moon` icon) | Switches between **Dark Mode** (default) and **Light Mode**, saved in `localStorage` (`zingfader:theme`). |
 
 ---
 
@@ -44,7 +44,7 @@ Pinned at the top of the screen with a frosted-glass background:
    - When **`All`** is selected and search is empty, the 9 core pads render under 3 slim section headers: **`COMEDY & REACTIONS`** (`Keys 1–3`), **`CROWD & HYPE`** (`Keys 4–6`), and **`GAMES & SUSPENSE`** (`Keys 7–9`).
    - Below the 3×3 core grid sits a dedicated 3-pad **`SPECIAL · RISKY`** row (`Keys 0, -, = · 3` — **`HAHAHAHA GAGO!`**, **`Kill This Love Prank`**, and **`Military Alarm Prank`**) styled with amber/rose caution borders and **`RISKY`** / **`LOUD PRANK`** pill badges so they can never be mistaken for core pads in a dark room.
    - **Per-Pad Confirmation Warning Guard:** Triggering any pad with `requiresWarning: true` (via click, tap, or keys `0`, `-`, `=`) opens a frosted-glass confirmation modal (`Cancel` / `Play Anyway`). Checking **`Skip warning for this session`** only skips future prompts for **that specific pad** (stored in a React `Set<string>` in memory only — never `localStorage` — so refreshing always re-arms every warning).
-   - **Safe Mode (`cuedock:safeMode`):** Flipping **`Safe Mode (Hide Risky)`** ON inside the Mixer hides all 3 risky/special pads, hides the `Special` category pill, disables keys `0`, `-`, `=`, and stops any risky clip if currently playing — ideal for school events or formal assemblies.
+   - **Safe Mode (`zingfader:safeMode`):** Flipping **`Safe Mode (Hide Risky)`** ON inside the Mixer hides all 3 risky/special pads, hides the `Special` category pill, disables keys `0`, `-`, `=`, and stops any risky clip if currently playing — ideal for school events or formal assemblies.
    - **Icon badge** (top-left), color-coded group dot beside the title, and desktop **`1–9, 0, -, =` keycap badge** (top-right).
    - **Subtle pulsing amber dot** (top-right, only while a pad is still downloading/decoding into RAM on slow event Wi-Fi — vanishes automatically as soon as the pad is ready).
    - **While playing:** Glowing accent ring, smooth horizontal background progress fill, 3px bottom progress bar, 3-bar animated equalizer beside the title, and a clickable top-right **Stop SFX pill (`■ -0:02`)** that stops only that sound effect without interrupting background music. Tapping the rest of the pad still restarts it immediately from `0:00`.
@@ -95,8 +95,8 @@ Pure HTML5 `<audio>` deck built for background music, walk-in tracks, and break 
 
 ### Persistent Playback, Background Tabs & iPad Lock Screen
 - **Seamless `/` ↔ `/about` Navigation:** `AudioEngineProvider` (`src/context/AudioEngineContext.tsx`) is mounted once in `src/app/layout.tsx` and owns the single native `<audio>` element plus your local audio queue, shuffle/loop toggles, and mixer settings. Navigating between `/` and `/about` via Next.js `<Link>` never interrupts playback. While audio is playing on `/about`, a compact frosted-glass **Now Playing mini-pill** appears at the bottom-right (alongside a smooth **Back to Top** button when scrolled).
-- **Background Tabs & iPad Lock Screen (Media Session API):** The soundtrack `<audio>` element plays directly to device output (never routed through `AudioContext.createMediaElementSource()`, which iPadOS suspends on lock) and syncs native `audio.loop` when **Loop** is enabled. Full `navigator.mediaSession` integration exposes track title, artist, album (`CueDock`), playback state, position scrubber, and hardware/Lock Screen controls (`Play`, `Pause`, `Stop`, `Previous`, `Next`, `-10s`, `+10s`, and scrub seek) on iPadOS, Android, and desktop media keys.
-- **Clean Shutdown on Tab Close:** Switching tabs or locking an iPad never pauses music (no `visibilitychange` / `blur` pause hooks). Only when the tab or website is actually closed/unloaded (`pagehide`) does CueDock stop all SFX, pause and reset the soundtrack, clear `mediaSession.playbackState`, and revoke temporary local `URL.createObjectURL` blobs.
+- **Background Tabs & iPad Lock Screen (Media Session API):** The soundtrack `<audio>` element plays directly to device output (never routed through `AudioContext.createMediaElementSource()`, which iPadOS suspends on lock) and syncs native `audio.loop` when **Loop** is enabled. Full `navigator.mediaSession` integration exposes track title, artist, album (`ZingFader`), playback state, position scrubber, and hardware/Lock Screen controls (`Play`, `Pause`, `Stop`, `Previous`, `Next`, `-10s`, `+10s`, and scrub seek) on iPadOS, Android, and desktop media keys.
+- **Clean Shutdown on Tab Close:** Switching tabs or locking an iPad never pauses music (no `visibilitychange` / `blur` pause hooks). Only when the tab or website is actually closed/unloaded (`pagehide`) does ZingFader stop all SFX, pause and reset the soundtrack, clear `mediaSession.playbackState`, and revoke temporary local `URL.createObjectURL` blobs.
 
 ---
 
@@ -129,7 +129,7 @@ Pure HTML5 `<audio>` deck built for background music, walk-in tracks, and break 
 ## 4. Complete Project Folder & File Map
 
 ```text
-cuedock/
+zingfader/
 ├── .gitignore                        # Excludes node_modules, .next, OS junk, secrets
 ├── eslint.config.mjs                 # ESLint 9 flat config (ignores .next & next-env.d.ts)
 ├── next.config.ts                    # Next.js config (React Strict Mode)
@@ -165,13 +165,13 @@ cuedock/
     │   ├── about/
     │   │   └── page.tsx              # LinkedIn-ready /about showcase & Open Graph metadata
     │   ├── globals.css               # Tailwind v4, iOS font stack, .ios-slider, eq/toast animations
-    │   ├── layout.tsx                # HTML shell, CueDock metadata, no-flash dark mode script
+    │   ├── layout.tsx                # HTML shell, ZingFader metadata, no-flash dark mode script
     │   └── page.tsx                  # Static home route ("/") loading sounds.json
     ├── components/
     │   ├── AboutClientControls.tsx   # Theme toggle, Copy URL, Back to Top & Now Playing mini-pill (with Stop SFX) for /about
     │   ├── BottomDock.tsx            # Sticky frosted dock (Now Playing, Stop SFX, Fade 1.5s, Stop All)
     │   ├── DjMixerPanel.tsx          # Portrait DJ Mixer (pointer-driven vertical faders, VU LEDs, mutes, crossfader)
-    │   ├── Header.tsx                # Sticky header (CueDock, channel toggle, About, Mixer, Keep Awake, Theme)
+    │   ├── Header.tsx                # Sticky header (ZingFader, channel toggle, About, Mixer, Keep Awake, Theme)
     │   ├── IntermissionPlayer.tsx    # Pure-audio Spotify-style queue player + local audio drop
     │   ├── PadIcon.tsx               # Maps 21 Lucide icons by name
     │   ├── SoundboardApp.tsx         # Main client container, filters, grouped 3×3 + Special grid
@@ -217,7 +217,7 @@ cuedock/
 
 | Field | Required? | Type | Default / Behavior |
 | :--- | :--- | :--- | :--- |
-| `eventTitle` | Yes | `string` | Header & browser tab title (`"CueDock"`) |
+| `eventTitle` | Yes | `string` | Header & browser tab title (`"ZingFader"`) |
 | `eventSubtitle` | No | `string` | Header subtitle & meta description (`"Live Event Soundboard & Audio Deck"`) |
 | `categories` | No | `string[]` | Display order of category filter pills (only categories used by pads render) |
 | `sfxPads` | Yes | `SoundPadItem[]` | List of SFX pads (`1–9, 0, -, =` hotkeys, `accentColor`, `icon`, `defaultVolume`, `fallbackPreset`, `fallbackDurationSec`, plus optional `isSpecial`, `requiresWarning`, `warningBadge`, `warningTitle`, `warningMessage`) |
@@ -303,8 +303,8 @@ git push origin main
 | :--- | :--- | :--- |
 | **Pad plays a demo synth + toast instead of MP3** | Missing file or uppercase/lowercase filename mismatch on Vercel's Linux servers | Match the exact lowercase filename in `public/audio/` shown in the toast and refresh. |
 | **Tiny amber pulsing dot on an SFX pad** | That pad's `.mp3` is still downloading/decoding into RAM on slow Wi-Fi | Wait a moment for the dot to disappear; once gone, playback is instant. |
-| **"Audio files only — video files (.mp4, etc.) are not supported."** | CueDock is strictly audio-only for fast, reliable live playback | Convert or extract the audio track as `.mp3`, `.wav`, `.m4a`, or `.ogg`. |
-| **`Keep Awake` is grayed out on phone over local Wi-Fi** | Screen Wake Lock API requires `https://` | Use your deployed `https://cuedock.vercel.app` URL. |
+| **"Audio files only — video files (.mp4, etc.) are not supported."** | ZingFader is strictly audio-only for fast, reliable live playback | Convert or extract the audio track as `.mp3`, `.wav`, `.m4a`, or `.ogg`. |
+| **`Keep Awake` is grayed out on phone over local Wi-Fi** | Screen Wake Lock API requires `https://` | Use your deployed `https://zingfader.vercel.app` URL. |
 | **Keyboard shortcuts (`1–9`, `0`, `-`, `=`, `Space`, `Shift+←/→`, `Backspace`, `Esc`) don't fire** | Cursor is still inside `Search SFX...` (or the risky-clip confirmation modal is open) | Click outside the search box or dismiss the modal and try again. |
 | **GitHub rejects push (>100 MB file)** | An oversized audio file exceeded GitHub's 100 MB hard limit | Compress to 128–192 kbps `.mp3` or host long mixes externally via direct `https://...mp3` URL. |
 

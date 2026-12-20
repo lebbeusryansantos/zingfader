@@ -18,15 +18,15 @@ import {
 } from "@/utils/fallbackSynth";
 
 const STORAGE_KEYS = {
-  channelMode: "cuedock:channelMode",
-  masterVolume: "cuedock:masterVolume",
-  masterMuted: "cuedock:masterMuted",
-  sfxVolume: "cuedock:sfxVolume",
-  sfxMuted: "cuedock:sfxMuted",
-  playerVolume: "cuedock:playerVolume",
-  musicMuted: "cuedock:musicMuted",
-  crossfade: "cuedock:crossfade",
-  fallbackSynth: "cuedock:fallbackSynth",
+  channelMode: "zingfader:channelMode",
+  masterVolume: "zingfader:masterVolume",
+  masterMuted: "zingfader:masterMuted",
+  sfxVolume: "zingfader:sfxVolume",
+  sfxMuted: "zingfader:sfxMuted",
+  playerVolume: "zingfader:playerVolume",
+  musicMuted: "zingfader:musicMuted",
+  crossfade: "zingfader:crossfade",
+  fallbackSynth: "zingfader:fallbackSynth",
 };
 
 const LEGACY_STORAGE_KEYS = {
@@ -1709,8 +1709,8 @@ export function useAudioEngine({
     try {
       navigator.mediaSession.metadata = new MediaMetadata({
         title: currentTrack.title,
-        artist: currentTrack.artist || "CueDock Audio Deck",
-        album: "CueDock",
+        artist: currentTrack.artist || "ZingFader Audio Deck",
+        album: "ZingFader",
       });
     } catch {
       // Ignore metadata errors on unsupported implementations

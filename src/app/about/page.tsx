@@ -30,17 +30,17 @@ import {
 import soundsData from "@/data/sounds.json";
 import type { EventConfig } from "@/types/audio";
 
-const REPO_URL = "https://github.com/lebbeusryansantos/cuedock";
-const LIVE_URL = "https://cuedock.vercel.app";
+const REPO_URL = "https://github.com/lebbeusryansantos/zingfader";
+const LIVE_URL = "https://zingfader.vercel.app";
 
 const config = soundsData as EventConfig;
 
 export const metadata: Metadata = {
-  title: `About · ${config.eventTitle || "CueDock"}`,
+  title: `About · ${config.eventTitle || "ZingFader"}`,
   description:
-    "How CueDock was built: a zero-backend, config-driven Next.js & TypeScript live event soundboard and audio queue player with dual-channel auto-ducking and instant Web Audio playback.",
+    "How ZingFader was built: a zero-backend, config-driven Next.js & TypeScript live event soundboard and audio queue player with dual-channel auto-ducking and instant Web Audio playback.",
   openGraph: {
-    title: "CueDock — Zero-Backend Live Event Soundboard & Audio Deck",
+    title: "ZingFader — Zero-Backend Live Event Soundboard & Audio Deck",
     description:
       "Built for every live event — family gatherings, board game nights, school assemblies, trivia nights, org programs, and parties. Zero YouTube tabs, zero lag.",
     url: `${LIVE_URL}/about`,
@@ -109,7 +109,7 @@ const STACK_ITEMS = [
     name: "GitHub + Vercel",
     role: "Zero-config CI/CD",
     detail:
-      "Every push to lebbeusryansantos/cuedock automatically lints, builds, and deploys globally over HTTPS with zero environment variables.",
+      "Every push to lebbeusryansantos/zingfader automatically lints, builds, and deploys globally over HTTPS with zero environment variables.",
     icon: GitBranch,
     tint: "bg-indigo-500/12 text-indigo-600 dark:text-indigo-400",
   },
@@ -158,11 +158,11 @@ const TIMELINE = [
   },
   {
     date: "Dec 18, 2026",
-    title: "Rebrand to CueDock, Audio-Only Queue & Eager Preload",
+    title: "All-Events Identity, Audio-Only Queue & Eager Preload",
     badge: "22b3792",
     upcoming: false,
     description:
-      "Rebranded to CueDock for all live events, removed all video/TV-mode bloat, upgraded to a Spotify-style audio queue (Prev/Next, Shuffle, Loop, multi-file local audio drop), and added eager parallel AudioBuffer preloading with per-pad readiness indicators.",
+      "Framed the deck for all live events, removed all video/TV-mode bloat, upgraded to a Spotify-style audio queue (Prev/Next, Shuffle, Loop, multi-file local audio drop), and added eager parallel AudioBuffer preloading with per-pad readiness indicators.",
   },
   {
     date: "Dec 18, 2026",
@@ -527,7 +527,7 @@ export default function AboutPage() {
               Real-Life Evolution Log
             </h2>
             <p className="mt-1 text-[14px] text-zinc-500 dark:text-zinc-400">
-              From initial live-host scoping to CueDock — verified against
+              From initial live-host scoping to ZingFader — verified against
               actual Git history.
             </p>
           </div>
@@ -643,7 +643,7 @@ export default function AboutPage() {
                   Config-Driven Reusability
                 </h3>
                 <p className="mt-1.5 text-[13px] leading-relaxed text-zinc-600 dark:text-zinc-300">
-                  Re-theme CueDock for Trivia Nights, School Assemblies, Game
+                  Re-theme ZingFader for Trivia Nights, School Assemblies, Game
                   Nights, or Org Programs by editing{" "}
                   <code className="rounded bg-zinc-100 dark:bg-zinc-800 px-1 py-0.5 text-[11.5px]">
                     src/data/sounds.json
@@ -654,7 +654,7 @@ export default function AboutPage() {
 
               <pre className="mt-4 overflow-x-auto rounded-xl border border-zinc-200/75 dark:border-zinc-800 bg-zinc-950 p-3 font-mono text-[11px] leading-relaxed text-zinc-200">
 {`{
-  "eventTitle": "CueDock",
+  "eventTitle": "ZingFader",
   "sfxPads": [{ "id": "airhorn", "hotkey": "6" }],
   "intermissionTracks": [{
     "src": "/audio/soundtracks/main-soundtrack.mp3",

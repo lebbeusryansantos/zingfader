@@ -18,7 +18,7 @@ import {
 } from "lucide-react";
 import { useGlobalAudio } from "@/context/AudioEngineContext";
 
-const THEME_STORAGE_KEY = "cuedock:theme";
+const THEME_STORAGE_KEY = "zingfader:theme";
 
 export function AboutThemeToggle() {
   const [isDark, setIsDark] = useState(true);

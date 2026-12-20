@@ -10,7 +10,7 @@ import { SoundPad } from "@/components/SoundPad";
 import { isRiskyPad, useGlobalAudio } from "@/context/AudioEngineContext";
 import type { EventConfig, SoundPadItem } from "@/types/audio";
 
-const THEME_STORAGE_KEY = "cuedock:theme";
+const THEME_STORAGE_KEY = "zingfader:theme";
 
 interface SoundboardAppProps {
   config: EventConfig;
